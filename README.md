@@ -1,35 +1,21 @@
-# Python Project with Virtual Environment
+# Brother
 
-A Python application using venv for dependency management with the `requests` library.
+A Python CLI chatbot that runs persona-driven conversations using Ollama and local retrieval.
 
-## Project Structure
+The app loads character profiles from `profiles/`, knowledge documents from `knowledge/`, and a model endpoint from `config.yaml`.
 
-```
-.
-├── venv/              # Virtual environment (created with python -m venv)
-├── main.py            # Main application file
-├── requirements.txt   # Project dependencies
-├── .gitignore         # Git ignore rules
-└── README.md          # This file
-```
-
-## Setup Instructions
+## Quick Start
 
 ### Prerequisites
 - Python 3.8 or higher
-- pip package manager
+- A working Ollama API endpoint (default: `http://localhost:11434/api/chat`)
 
-### 1. Clone or Navigate to Project Directory
-```bash
-cd /path/to/Brother
-```
-
-### 2. Create Virtual Environment
+### 1. Create a Virtual Environment
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate Virtual Environment
+### 2. Activate the Virtual Environment
 
 **Windows (PowerShell):**
 ```powershell
@@ -46,38 +32,48 @@ venv\Scripts\activate.bat
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Run the Application
+### 4. Run the Chat Application
 ```bash
 python main.py
 ```
 
-## Dependencies
+## Usage
 
-- **requests** (2.31.0) - HTTP library for Python
+- Type any message to talk with the active character.
+- Use `bye`, `quit`, or `exit` to end the session.
+- To switch personas, say something like `I want to talk to brother`.
+- Character profiles are loaded from `profiles/`, and knowledge context is loaded from `knowledge/`.
 
-All dependencies are listed in `requirements.txt`.
+## Project Layout
 
-## Development
-
-To add new dependencies:
-1. Install the package: `pip install package_name`
-2. Update requirements.txt: `pip freeze > requirements.txt`
-3. Commit the changes
-
-## Deactivating Virtual Environment
-
-```bash
-deactivate
+```
+.
+├── main.py            # application entrypoint and session loop
+├── config.yaml        # Ollama endpoint, model, and folder settings
+├── requirements.txt   # Python dependencies
+├── core/              # application logic (chat, retrieval, switching)
+│   ├── chat.py
+│   ├── profile_loader.py
+│   ├── retrieval.py
+│   └── switcher.py
+├── knowledge/         # retrieval documents used to augment responses
+├── profiles/          # persona definitions for available characters
+└── README.md
 ```
 
-## Notes
+## OpenSpec Notes
 
-- The `venv/` directory is ignored in git to keep the repository lightweight
-- Each developer should create their own virtual environment
-- Always activate the virtual environment before running or developing
+`openspec/config.yaml` contains repository context used by OpenSpec for generating proposals and specs. It is not required to run the chatbot, but it documents the project intent for change artifacts.
+
+## Development Notes
+
+- Keep `venv/` out of source control.
+- Add new personas by creating files in `profiles/`.
+- Add or update factual context in `knowledge/`.
+- Update `requirements.txt` after installing new packages.
 
