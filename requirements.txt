@@ -3,3 +3,4 @@ pytest
 scikit-learn
 numpy
 rich
+pyyaml

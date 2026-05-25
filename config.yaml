@@ -1,0 +1,6 @@
+ollama_url: "http://localhost:11434/api/chat"
+model: "gemma3:4b"
+knowledge_dir: "knowledge"
+profiles_dir: "profiles"
+default_character: "brother"
+retrieval_top_n: 2
