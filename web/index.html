@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crew Chat</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="switch-flash" id="switch-flash"></div>
+
+<header>
+  <div class="title">⚡ CREW CHAT</div>
+  <div class="char-roster" id="char-roster">
+    <!-- Populated by app.js -->
+  </div>
+</header>
+
+<div class="main">
+  <div class="char-panel">
+    <div class="char-glow" id="char-glow"></div>
+    <div class="char-name-badge" id="char-name"></div>
+    <canvas id="sprite-canvas" width="64" height="64"></canvas>
+  </div>
+
+  <div class="chat-area">
+    <div class="messages" id="messages"></div>
+    <div class="typing-bubble" id="typing">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="input-row">
+      <input id="user-input" type="text" placeholder="Say something..." autocomplete="off" />
+      <button id="send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="characters.js"></script>
+<script src="sprite.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
